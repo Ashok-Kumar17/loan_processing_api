@@ -95,7 +95,7 @@ git clone https://github.com/Ashok-Kumar17/loan_processing_api.git
 cd loan_processing_api
 py -3.12 -m venv venv
 venv\Scripts\activate
-pip install -r requirements-dev.txt
+python -m pip install -r requirements-dev.txt
 python manage.py migrate
 python manage.py seed_demo
 python manage.py runserver
