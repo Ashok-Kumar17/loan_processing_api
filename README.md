@@ -1,4 +1,6 @@
-# LAMF Credit Line API
+# Loan Processing API
+
+A Django REST credit-line backend for loans against mutual funds (LAMF).
 
 [![CI](https://github.com/Ashok-Kumar17/loan_processing_api/actions/workflows/ci.yml/badge.svg)](https://github.com/Ashok-Kumar17/loan_processing_api/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white)
@@ -99,6 +101,10 @@ python manage.py seed_demo
 python manage.py runserver
 ```
 
+What you should see: `migrate` applies the migrations, `seed_demo` prints the three demo logins
+(`admin`, `partner_demo`, `borrower_demo`), and `pytest` reports **81 passed, 3 skipped** (the 3 skipped are the
+PostgreSQL race tests below).
+
 On Linux or macOS, use `python3 -m venv venv` and `source venv/bin/activate`. The other steps are the same.
 
 Then open:
@@ -165,8 +171,13 @@ them (a lost update), and the tests fail.
 
 ### Live race demo against a running server
 
+Run it against the Docker stack (`docker compose up --build`, then `seed_demo`), not `python manage.py runserver`:
+Django's development server is not built for 50 simultaneous requests and resets connections. Use a fresh
+seed each time, because the demo uses up the line's available limit.
+
 ```bash
-python scripts/race_demo.py --requests 50
+python scripts/race_demo.py --requests 50                       # server on http://127.0.0.1:8000
+python scripts/race_demo.py --requests 50 --base http://host:port   # any other address
 ```
 
 Output against the Docker stack (PostgreSQL, 3 gunicorn workers):
